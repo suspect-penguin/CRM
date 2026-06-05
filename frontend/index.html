@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Personal CRM</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+
+<!-- AUTH SCREEN -->
+<div id="auth-screen" class="screen">
+  <div class="auth-box">
+    <h1>Personal CRM</h1>
+    <p class="subtitle">Твоя база контактов</p>
+
+    <div class="tabs">
+      <button class="tab active" onclick="switchTab('login', this)">Войти</button>
+      <button class="tab" onclick="switchTab('register', this)">Регистрация</button>
+    </div>
+
+    <form id="login-form" onsubmit="login(event)">
+      <input type="email" id="login-email" placeholder="Email" required>
+      <input type="password" id="login-password" placeholder="Пароль" required>
+      <button type="submit" class="btn-primary">Войти</button>
+    </form>
+
+    <form id="register-form" style="display:none" onsubmit="register(event)">
+      <input type="text" id="reg-name" placeholder="Имя" required>
+      <input type="email" id="reg-email" placeholder="Email" required>
+      <input type="password" id="reg-password" placeholder="Пароль (мин. 6 символов)" required>
+      <button type="submit" class="btn-primary">Создать аккаунт</button>
+    </form>
+
+    <div id="auth-error" class="error-msg"></div>
+  </div>
+</div>
+
+<!-- MAIN APP -->
+<div id="app-screen" class="screen" style="display:none">
+  <nav class="navbar">
+    <div class="nav-brand">CRM</div>
+    <div class="nav-links">
+      <button class="nav-btn active" onclick="showView('contacts')">Контакты</button>
+      <button class="nav-btn" onclick="showView('reminders')">Напоминания</button>
+    </div>
+    <div class="nav-user">
+      <span id="user-name"></span>
+      <button class="btn-logout" onclick="logout()">Выйти</button>
+    </div>
+  </nav>
+
+  <!-- CONTACTS VIEW -->
+  <div id="view-contacts" class="view">
+    <div class="view-header">
+      <h2>Контакты</h2>
+      <button class="btn-primary" onclick="openModal('add-contact-modal')">+ Добавить</button>
+    </div>
+    <input type="text" id="search-input" placeholder="Поиск по имени..." oninput="filterContacts()" class="search-input">
+    <div id="contacts-list" class="contacts-grid"></div>
+  </div>
+
+  <!-- REMINDERS VIEW -->
+  <div id="view-reminders" class="view" style="display:none">
+    <div class="view-header">
+      <h2>Напоминания</h2>
+    </div>
+    <div id="reminders-list" class="reminders-list"></div>
+  </div>
+
+  <!-- CONTACT DETAIL VIEW -->
+  <div id="view-detail" class="view" style="display:none">
+    <button class="btn-back" onclick="showView('contacts')">← Назад</button>
+    <div id="contact-detail"></div>
+  </div>
+</div>
+
+<!-- MODALS -->
+<div id="modal-overlay" class="modal-overlay" onclick="closeModal()" style="display:none"></div>
+
+<!-- Add Contact Modal -->
+<div id="add-contact-modal" class="modal" style="display:none">
+  <div class="modal-header">
+    <h3>Новый контакт</h3>
+    <button onclick="closeModal()">✕</button>
+  </div>
+  <form onsubmit="createContact(event)">
+    <input type="text" id="new-name" placeholder="Имя *" required>
+    <input type="text" id="new-phone" placeholder="Телефон">
+    <input type="email" id="new-email" placeholder="Email">
+    <input type="text" id="new-telegram" placeholder="Telegram (@username)">
+    <input type="text" id="new-company" placeholder="Компания">
+    <textarea id="new-notes" placeholder="Заметки" rows="3"></textarea>
+    <button type="submit" class="btn-primary">Добавить</button>
+  </form>
+</div>
+
+<!-- Add Interaction Modal -->
+<div id="add-interaction-modal" class="modal" style="display:none">
+  <div class="modal-header">
+    <h3>Запись о встрече</h3>
+    <button onclick="closeModal()">✕</button>
+  </div>
+  <form onsubmit="addInteraction(event)">
+    <input type="date" id="interaction-date">
+    <textarea id="interaction-summary" placeholder="О чём говорили..." rows="4" required></textarea>
+    <button type="submit" class="btn-primary">Сохранить</button>
+  </form>
+</div>
+
+<!-- Add Reminder Modal -->
+<div id="add-reminder-modal" class="modal" style="display:none">
+  <div class="modal-header">
+    <h3>Новое напоминание</h3>
+    <button onclick="closeModal()">✕</button>
+  </div>
+  <form onsubmit="addReminder(event)">
+    <input type="datetime-local" id="reminder-date" required>
+    <input type="text" id="reminder-message" placeholder="Написать Диме про проект..." required>
+    <button type="submit" class="btn-primary">Сохранить</button>
+  </form>
+</div>
+
+<script src="/static/app.js"></script>
+</body>
+</html>
